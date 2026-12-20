@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CreditRiskAnalytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bbfe94d2-93c1-4b70-9f3f-4859c76ed597"
+  }
+}

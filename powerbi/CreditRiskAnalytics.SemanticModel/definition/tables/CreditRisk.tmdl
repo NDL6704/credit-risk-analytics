@@ -1,0 +1,291 @@
+/// All source rows preserved. LTI normalized to six decimals; review fields separate from source.
+table CreditRisk
+	lineageTag: be798898-6343-4bd8-a7bb-8d9033b975ad
+
+	measure 'Total Records' = COUNTROWS(CreditRisk)
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 4e44d602-61f9-4025-87d8-a4ad3bc93df0
+
+	measure 'Valid Outcome Records' = CALCULATE(COUNTROWS(CreditRisk), KEEPFILTERS(CreditRisk[loan_status] IN {0,1}))
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: cacebebf-6678-4d12-a58e-07194d25caca
+
+	measure 'Default Records' = CALCULATE(COUNTROWS(CreditRisk), KEEPFILTERS(CreditRisk[loan_status] = 1))
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: de90c4cc-5dab-44e8-91f4-ad73ca1816f6
+
+	measure 'Default Rate' = DIVIDE([Default Records], [Valid Outcome Records])
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 71043463-f47e-4892-a103-9f184fcb7290
+
+	measure 'Grade Portfolio Share' = DIVIDE([Total Records], CALCULATE([Total Records], ALLSELECTED(CreditRisk[loan_grade])))
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: f7d4bf8a-fcb8-4c17-b0c3-89b6423313e4
+
+	measure 'Grade Default Share' = DIVIDE([Default Records], CALCULATE([Default Records], ALLSELECTED(CreditRisk[loan_grade])))
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 1cd7954c-df40-463a-84e3-a630a865c5f1
+
+	measure 'Home Record Share' = DIVIDE([Total Records], CALCULATE([Total Records], ALLSELECTED(CreditRisk[person_home_ownership])))
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 5bf7d80f-6216-4309-8b15-524bf64107cc
+
+	measure 'Home Default Share' = DIVIDE([Default Records], CALCULATE([Default Records], ALLSELECTED(CreditRisk[person_home_ownership])))
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 3cd72f70-eac3-423f-bec7-156ac1a2df36
+
+	measure 'Wilson Lower' = VAR n = [Valid Outcome Records] VAR p = [Default Rate] VAR z = 1.95996398454005 VAR z2 = z*z RETURN IF(n>0,MAX(0,DIVIDE(p+z2/(2*n)-z*SQRT((p*(1-p)+z2/(4*n))/n),1+z2/n)))
+		formatString: 0.00%
+		displayFolder: Validation
+		lineageTag: 6be50939-d0ec-42a5-a4d6-9a7c54478613
+
+	measure 'Wilson Upper' = VAR n = [Valid Outcome Records] VAR p = [Default Rate] VAR z = 1.95996398454005 VAR z2 = z*z RETURN IF(n>0,MIN(1,DIVIDE(p+z2/(2*n)+z*SQRT((p*(1-p)+z2/(4*n))/n),1+z2/n)))
+		formatString: 0.00%
+		displayFolder: Validation
+		lineageTag: 4ff92eb0-0d48-4a60-9dae-c69e2a629faf
+
+	measure 'Focus Segment Records' = CALCULATE([Total Records], KEEPFILTERS(CreditRisk[loan_grade]="D"), KEEPFILTERS(CreditRisk[person_home_ownership]="RENT"), KEEPFILTERS(CreditRisk[LTI Ratio]>=0.30))
+		formatString: #,0
+		displayFolder: Focus Segment
+		lineageTag: 35f21d25-7294-421f-a40e-25fb21bd6ce8
+
+	measure 'Focus Segment Defaults' = CALCULATE([Default Records], KEEPFILTERS(CreditRisk[loan_grade]="D"), KEEPFILTERS(CreditRisk[person_home_ownership]="RENT"), KEEPFILTERS(CreditRisk[LTI Ratio]>=0.30))
+		formatString: #,0
+		displayFolder: Focus Segment
+		lineageTag: 44d609bb-3d7d-4a9c-93d4-2f668fcfff72
+
+	measure 'Focus Segment Rate' = DIVIDE([Focus Segment Defaults],[Focus Segment Records])
+		formatString: 0.00%
+		displayFolder: Focus Segment
+		lineageTag: 59b50e8f-d0aa-4549-9478-a72268e7ddea
+
+	measure 'Filter Context' = "Quốc gia: " & IF(ISFILTERED(CreditRisk[country]),CONCATENATEX(VALUES(CreditRisk[country]),CreditRisk[country],", "),"Tất cả") & " | Mục đích: " & IF(ISFILTERED(CreditRisk[loan_intent]),CONCATENATEX(VALUES(CreditRisk[loan_intent]),CreditRisk[loan_intent],", "),"Tất cả")
+		displayFolder: Portfolio
+		lineageTag: 697a2b1d-bddb-4799-851e-845d4ebe0e7d
+
+	measure 'Sample Flag' = IF([Total Records]<30,"Mẫu nhỏ (<30)","")
+		displayFolder: Portfolio
+		lineageTag: 09ad4e55-2378-4db5-af33-da381bbbf0db
+
+	column client_ID
+		dataType: string
+		lineageTag: 2d092824-08dd-4c4f-8b57-8d78362ab391
+		sourceColumn: client_ID
+
+	column person_home_ownership
+		dataType: string
+		lineageTag: 5b2356f3-7a1f-4d36-b103-69a889c26aaa
+		sourceColumn: person_home_ownership
+
+	column loan_intent
+		dataType: string
+		lineageTag: f48162e8-c02c-482d-8db5-0fc8b30d4aa0
+		sourceColumn: loan_intent
+
+	column loan_grade
+		dataType: string
+		lineageTag: 4376c9ba-ef08-4967-9385-b2917e2713e8
+		sourceColumn: loan_grade
+
+	column cb_person_default_on_file
+		dataType: string
+		lineageTag: efde3bc4-af30-4be2-9bf7-c68bcaef62a9
+		sourceColumn: cb_person_default_on_file
+
+	column gender
+		dataType: string
+		lineageTag: f32fbc95-7866-426f-96d3-9fc9ad40c290
+		sourceColumn: gender
+
+	column marital_status
+		dataType: string
+		lineageTag: 8fdd33f3-c6fc-4ffc-82e3-b0812aafae5e
+		sourceColumn: marital_status
+
+	column education_level
+		dataType: string
+		lineageTag: 0761ad4d-8f63-4e53-8deb-588fc49823cd
+		sourceColumn: education_level
+
+	column country
+		dataType: string
+		lineageTag: 606b131f-a2a3-49ec-8221-63c320f68b65
+		sourceColumn: country
+
+	column state
+		dataType: string
+		lineageTag: 6dcbe113-aae5-433c-89df-5d7d9b2777f0
+		sourceColumn: state
+
+	column city
+		dataType: string
+		lineageTag: 38c7608d-f627-4f7d-986b-149f5df3ae5f
+		sourceColumn: city
+
+	column employment_type
+		dataType: string
+		lineageTag: 7094094b-1dc9-417d-a99f-4a027911a887
+		sourceColumn: employment_type
+
+	column person_age
+		dataType: int64
+		lineageTag: 4f7a778d-4db4-4f69-9030-526269ac9be8
+		sourceColumn: person_age
+
+	column person_income
+		dataType: int64
+		lineageTag: 45e7f3f6-237c-41cd-8f7c-a6a66a2c4e6d
+		sourceColumn: person_income
+
+	column person_emp_length
+		dataType: int64
+		lineageTag: 735b9a53-a2d1-4dab-9eb4-2bfdda17d106
+		sourceColumn: person_emp_length
+
+	column loan_amnt
+		dataType: int64
+		lineageTag: 57933bcc-880f-4853-8acf-293ad10d135a
+		sourceColumn: loan_amnt
+
+	column loan_status
+		dataType: int64
+		lineageTag: faa11f5a-757f-4b1c-a385-6da3e52a0ede
+		sourceColumn: loan_status
+
+	column cb_person_cred_hist_length
+		dataType: int64
+		lineageTag: 6ce082e6-03aa-4327-b1f1-02d68ca181f4
+		sourceColumn: cb_person_cred_hist_length
+
+	column loan_term_months
+		dataType: int64
+		lineageTag: c763f7b1-fcfa-49c0-ace4-fc2cb1369556
+		sourceColumn: loan_term_months
+
+	column open_accounts
+		dataType: int64
+		lineageTag: 8202f7cf-45c6-4e74-9e06-890f99ef66fe
+		sourceColumn: open_accounts
+
+	column past_delinquencies
+		dataType: int64
+		lineageTag: 6c47721e-e387-4ea2-82b8-ba18ffffc2de
+		sourceColumn: past_delinquencies
+
+	column loan_int_rate
+		dataType: double
+		lineageTag: 143f84aa-624a-420c-bf0b-84a88a87510e
+		sourceColumn: loan_int_rate
+
+	column loan_percent_income
+		dataType: double
+		lineageTag: c880f787-6b5e-48b5-9ba9-2efd0960c7e7
+		sourceColumn: loan_percent_income
+
+	column city_latitude
+		dataType: double
+		lineageTag: 29a5ecf0-08dd-4cee-b2ff-0cdedb7dde37
+		sourceColumn: city_latitude
+
+	column city_longitude
+		dataType: double
+		lineageTag: 2c0b98b5-8a30-4417-be8b-204321359f16
+		sourceColumn: city_longitude
+
+	column loan_to_income_ratio
+		dataType: double
+		lineageTag: d5831597-1711-4b5c-a446-658a6faab76d
+		sourceColumn: loan_to_income_ratio
+
+	column other_debt
+		dataType: double
+		lineageTag: 6ae773c5-3355-40c0-b483-afef7aa44047
+		sourceColumn: other_debt
+
+	column debt_to_income_ratio
+		dataType: double
+		lineageTag: fac2f0e1-858d-476e-ae99-39a99150bba4
+		sourceColumn: debt_to_income_ratio
+
+	column credit_utilization_ratio
+		dataType: double
+		lineageTag: dd8a7d02-4a75-4060-9f5d-4e0a4af2f70f
+		sourceColumn: credit_utilization_ratio
+
+	column 'LTI Band'
+		dataType: string
+		lineageTag: e71e5b40-bf55-4a5b-bb96-626a3a298575
+		sourceColumn: LTI Band
+
+	column 'LTI Comparison'
+		dataType: string
+		lineageTag: 8e54a69e-b5ea-40c3-a614-ccc088daa063
+		sourceColumn: LTI Comparison
+
+	column 'LTI Sensitivity'
+		dataType: string
+		lineageTag: 1906e13c-ede4-4bd3-ae03-26e5e30c602f
+		sourceColumn: LTI Sensitivity
+
+	column age_clean
+		dataType: int64
+		lineageTag: f9e2dd78-8ae9-4413-b8e9-76c94c4c1bd6
+		sourceColumn: age_clean
+
+	column emp_length_clean
+		dataType: int64
+		lineageTag: 0274e535-c21c-465e-ad17-ab949afef697
+		sourceColumn: emp_length_clean
+
+	column flag_emp_length_missing
+		dataType: int64
+		lineageTag: da7c3ef7-305c-462b-87a9-92f75a38be34
+		sourceColumn: flag_emp_length_missing
+
+	column flag_emp_length_invalid
+		dataType: int64
+		lineageTag: 4c5b4755-e42d-4356-8f20-0abc6aebf674
+		sourceColumn: flag_emp_length_invalid
+
+	column flag_age_review
+		dataType: int64
+		lineageTag: cdfda06a-691e-4588-98df-d63cfa2f723e
+		sourceColumn: flag_age_review
+
+	column flag_interest_rate_missing
+		dataType: int64
+		lineageTag: 509b3ce4-0eb0-4f33-8ddf-3a43310268f2
+		sourceColumn: flag_interest_rate_missing
+
+	column 'LTI Ratio'
+		dataType: double
+		lineageTag: 7f5673b2-43ec-44a2-b46c-d32912fd1fea
+		sourceColumn: LTI Ratio
+
+	partition CreditRisk = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents("D:\Interview-Practive\Bài 12_ Risk Credit Analytics\credit_risk_raw.csv"),[Delimiter=",",Columns=29,Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				 Types = Table.TransformColumnTypes(Headers,{{"client_ID", type text},{"person_home_ownership", type text},{"loan_intent", type text},{"loan_grade", type text},{"cb_person_default_on_file", type text},{"gender", type text},{"marital_status", type text},{"education_level", type text},{"country", type text},{"state", type text},{"city", type text},{"employment_type", type text},{"person_age", Int64.Type},{"person_income", Int64.Type},{"person_emp_length", Int64.Type},{"loan_amnt", Int64.Type},{"loan_status", Int64.Type},{"cb_person_cred_hist_length", Int64.Type},{"loan_term_months", Int64.Type},{"open_accounts", Int64.Type},{"past_delinquencies", Int64.Type},{"loan_int_rate", type number},{"loan_percent_income", type number},{"city_latitude", type number},{"city_longitude", type number},{"loan_to_income_ratio", type number},{"other_debt", type number},{"debt_to_income_ratio", type number},{"credit_utilization_ratio", type number}},"en-US"),
+				 Ratio = Table.AddColumn(Types,"LTI Ratio",each if [person_income] = null or [person_income] <= 0 then null else Number.Round([loan_amnt]/[person_income],6),type number),
+				 Band = Table.AddColumn(Ratio,"LTI Band",each if [LTI Ratio] = null then "0. Missing" else if [LTI Ratio] < 0.1 then "1. <10%" else if [LTI Ratio] < 0.2 then "2. 10–<20%" else if [LTI Ratio] < 0.3 then "3. 20–<30%" else "4. ≥30%",type text),
+				 Compare = Table.AddColumn(Band,"LTI Comparison",each if [LTI Ratio] = null then null else if [LTI Ratio] >= 0.25 and [LTI Ratio] < 0.30 then "25–<30%" else if [LTI Ratio] >= 0.30 and [LTI Ratio] < 0.35 then "30–<35%" else null,type text),
+				 Sensitivity = Table.AddColumn(Compare,"LTI Sensitivity",each if [LTI Ratio] = null or [LTI Ratio] < 0.25 or [LTI Ratio] >= 0.35 then null else if [LTI Ratio] < 0.275 then "1. 25–<27.5%" else if [LTI Ratio] < 0.30 then "2. 27.5–<30%" else if [LTI Ratio] < 0.325 then "3. 30–<32.5%" else "4. 32.5–<35%",type text),
+				 Age = Table.AddColumn(Sensitivity,"age_clean",each if [person_age] > 100 then null else [person_age],Int64.Type),
+				 Emp = Table.AddColumn(Age,"emp_length_clean",each if [person_emp_length] = null then null else if [person_emp_length] < 0 or [person_emp_length] > [person_age] then null else [person_emp_length],Int64.Type),
+				 Missing = Table.AddColumn(Emp,"flag_emp_length_missing",each if [person_emp_length] = null then 1 else 0,Int64.Type),
+				 Invalid = Table.AddColumn(Missing,"flag_emp_length_invalid",each if [person_emp_length] = null then 0 else if [person_emp_length] < 0 or [person_emp_length] > [person_age] then 1 else 0,Int64.Type),
+				 AgeFlag = Table.AddColumn(Invalid,"flag_age_review",each if [person_age] > 100 then 1 else 0,Int64.Type),
+				 RateFlag = Table.AddColumn(AgeFlag,"flag_interest_rate_missing",each if [loan_int_rate] = null then 1 else 0,Int64.Type)
+				in RateFlag
+

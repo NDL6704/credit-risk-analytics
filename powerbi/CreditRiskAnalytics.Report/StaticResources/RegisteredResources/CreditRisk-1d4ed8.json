@@ -1,0 +1,30 @@
+{
+  "name": "CreditRisk-1d4ed8.json",
+  "dataColors": [
+    "#64748B",
+    "#1D4ED8",
+    "#9A3412",
+    "#0F766E",
+    "#7C3AED"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172B4D",
+  "tableAccent": "#1D4ED8",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 15,
+      "color": "#172B4D"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#172B4D"
+    },
+    "callout": {
+      "fontFace": "DIN",
+      "fontSize": 34,
+      "color": "#1D4ED8"
+    }
+  }
+}

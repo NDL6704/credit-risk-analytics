@@ -1,0 +1,27 @@
+# Local environments, tools and personal authoring history
+.venv/
+.tools/
+.local-only/
+.report_preview/
+_brief/
+.vscode/
+.idea/
+# Power BI cache, credentials and user-specific state
+**/.pbi/
+**/localSettings.json
+**/cache.abf
+**/unappliedChanges.json
+# Python and notebook temporary files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+# Secrets and editor/Office temporary files
+.env
+.env.*
+!.env.example
+~$*
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+**/schema-validation.json

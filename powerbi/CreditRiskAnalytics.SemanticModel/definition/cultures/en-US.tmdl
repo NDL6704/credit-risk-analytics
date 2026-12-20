@@ -1,0 +1,410 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "creditrisk.loan_grade": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "loan_grade"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Grade": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.grade_portfolio_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Grade Portfolio Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tỷ trọng hồ sơ": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.grade_default_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Grade Default Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Đóng góp default": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.total_records": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Total Records"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số hồ sơ": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.default_records": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Default Records"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số ca default": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.country": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "country"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "country": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.default_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Default Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tỷ lệ default": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.loan_intent": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "loan_intent"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "loan_intent": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.lti_comparison": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "LTI Comparison"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "LTI Comparison": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.wilson_lower": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Wilson Lower"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Wilson 95% – cận dưới": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.wilson_upper": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Wilson Upper"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Wilson 95% – cận trên": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.sample_flag": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Sample Flag"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cỡ mẫu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.person_home_ownership": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "person_home_ownership"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nhà ở": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.home_record_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Home Record Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tỷ trọng hồ sơ trong D": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.home_default_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Home Default Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Đóng góp default của D": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.focus_segment_records": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Focus Segment Records"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hồ sơ D–RENT–LTI ≥30%": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.focus_segment_defaults": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Focus Segment Defaults"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ca default của tổ hợp": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.focus_segment_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "Focus Segment Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Default rate của tổ hợp": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "creditrisk.lti_band": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CreditRisk",
+			          "ConceptualProperty": "LTI Band"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "LTI Band": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

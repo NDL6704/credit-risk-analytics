@@ -1,0 +1,16 @@
+model CreditRiskAnalytics
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+annotation PBI_QueryOrder = ["CreditRisk"]
+
+ref table CreditRisk
+
+ref cultureInfo en-US
+
