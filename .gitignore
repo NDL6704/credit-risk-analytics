@@ -25,3 +25,6 @@ __pycache__/
 Thumbs.db
 .DS_Store
 **/schema-validation.json
+# Local source-conversion utility and assignment brief
+/convert_excel_to_csv.py
+/Đề bài.docx

@@ -4,7 +4,7 @@
 
 An end-to-end credit risk analytics project using **SQL Server, Python, and Power BI** to explore 32,581 loan profiles, identify concentrations of observed default, and communicate evidence for further underwriting review.
 
-[Power BI dashboard](powerbi/CreditRiskAnalytics.pbix) · [Analysis notebook](05_visualization.ipynb) · [Full report — Vietnamese](BAO_CAO_TONG_HOP_CREDIT_RISK.docx)
+[Power BI dashboard](powerbi/CreditRiskAnalytics.pbix) · [Analysis notebook](05_visualization.ipynb) · [Full report — PDF, Vietnamese](BAO_CAO_TONG_HOP_CREDIT_RISK.pdf) · [Editable Word report](BAO_CAO_TONG_HOP_CREDIT_RISK.docx)
 
 ## Portfolio at a glance
 
@@ -112,10 +112,9 @@ credit-risk-analytics/
 │   └── tables/                       # Six supporting evidence tables
 ├── Credit Risk Dataset.xlsx
 ├── credit_risk_raw.csv
-├── convert_excel_to_csv.py
 ├── requirements.txt
 ├── BAO_CAO_TONG_HOP_CREDIT_RISK.docx
-└── Đề bài.docx
+└── BAO_CAO_TONG_HOP_CREDIT_RISK.pdf
 ```
 
 ## Reproduce the analysis
@@ -131,7 +130,7 @@ python -m venv .venv
 
 Open `05_visualization.ipynb` in VS Code or Jupyter, select the environment, then **Restart → Run All**. The notebook reads the supplied CSV and regenerates the figures and six supporting CSV tables. It does not modify SQL Server.
 
-`convert_excel_to_csv.py` is retained because it reproduces the source conversion. It is not a report-generation helper.
+The source Excel workbook and analytical CSV are included. The assignment brief, local Excel-to-CSV utility, personal notes and report-generation helpers are excluded from the public deliverables.
 
 ### SQL Server
 
