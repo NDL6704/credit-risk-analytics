@@ -34,3 +34,6 @@ Thumbs.db
 *.xlsx
 *.pdf
 *.pbix
+
+# Finished dashboard is an explicit project deliverable
+!/powerbi/CreditRiskAnalytics.pbix

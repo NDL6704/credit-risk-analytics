@@ -4,7 +4,7 @@
 
 An end-to-end credit risk analytics project using **SQL Server, Python, and Power BI** to explore 32,581 loan profiles, identify concentrations of observed default, and communicate evidence for further underwriting review.
 
-[Power BI source project](powerbi/CreditRiskAnalytics.pbip) · [Analysis notebook](05_visualization.ipynb) · [Full report — PDF, Vietnamese](BAO_CAO_TONG_HOP_CREDIT_RISK.pdf) · [Editable Word report](BAO_CAO_TONG_HOP_CREDIT_RISK.docx)
+[Power BI dashboard](powerbi/CreditRiskAnalytics.pbix) ? [Editable Power BI project](powerbi/CreditRiskAnalytics.pbip) ? [Analysis notebook](05_visualization.ipynb) ? [Word report](BAO_CAO_TONG_HOP_CREDIT_RISK.docx)
 
 ## Portfolio at a glance
 
@@ -51,7 +51,7 @@ These images are reproducible Python analysis figures. The interactive Power BI 
 
 ## Power BI dashboard
 
-Open the **[PBIP project](powerbi/CreditRiskAnalytics.pbip)** in Power BI Desktop. Report and semantic-model definitions are included; the PBIX binary is excluded because it embeds data. Supply the analytical CSV locally and update its path before refreshing.
+Open **[CreditRiskAnalytics.pbix](powerbi/CreditRiskAnalytics.pbix)** in Power BI Desktop to view the finished dashboard with its embedded data. The editable **[PBIP source project](powerbi/CreditRiskAnalytics.pbip)** and report/model definitions are also included. To refresh, supply the analytical CSV locally and update its path.
 
 | Page | Purpose | Visuals |
 |---|---|---|
@@ -163,4 +163,4 @@ Before changing underwriting policy, verify the source and label definitions, va
 
 ## Version-control scope
 
-The current repository tree contains SQL scripts, the Python notebook, analysis figures, the Word report and editable Power BI source definitions. Raw data, generated CSV tables, PDF files and the data-bearing PBIX are excluded. Notebook outputs and the Word report retain aggregate analytical results. Previously committed files remain in Git history. Personal learning notes, document/dashboard construction helpers, local environments, development tools, credentials and Power BI caches are excluded through `.gitignore`.
+The current repository tree contains SQL scripts, the Python notebook, analysis figures, the Word report, the finished PBIX dashboard and editable Power BI source definitions. The PBIX includes embedded data as part of the finished deliverable. Standalone raw datasets, generated CSV tables and PDF files are excluded. Notebook outputs and the Word report retain aggregate analytical results. Previously committed files remain in Git history. Personal notes, construction helpers, environments, credentials and caches are excluded through `.gitignore`.
