@@ -28,3 +28,9 @@ Thumbs.db
 # Local source-conversion utility and assignment brief
 /convert_excel_to_csv.py
 /Đề bài.docx
+
+# Data and binary exports remain local
+*.csv
+*.xlsx
+*.pdf
+*.pbix

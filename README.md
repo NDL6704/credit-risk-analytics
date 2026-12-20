@@ -4,7 +4,7 @@
 
 An end-to-end credit risk analytics project using **SQL Server, Python, and Power BI** to explore 32,581 loan profiles, identify concentrations of observed default, and communicate evidence for further underwriting review.
 
-[Power BI dashboard](powerbi/CreditRiskAnalytics.pbix) · [Analysis notebook](05_visualization.ipynb) · [Full report — PDF, Vietnamese](BAO_CAO_TONG_HOP_CREDIT_RISK.pdf) · [Editable Word report](BAO_CAO_TONG_HOP_CREDIT_RISK.docx)
+[Power BI source project](powerbi/CreditRiskAnalytics.pbip) · [Analysis notebook](05_visualization.ipynb) · [Full report — PDF, Vietnamese](BAO_CAO_TONG_HOP_CREDIT_RISK.pdf) · [Editable Word report](BAO_CAO_TONG_HOP_CREDIT_RISK.docx)
 
 ## Portfolio at a glance
 
@@ -51,7 +51,7 @@ These images are reproducible Python analysis figures. The interactive Power BI 
 
 ## Power BI dashboard
 
-Open **[CreditRiskAnalytics.pbix](powerbi/CreditRiskAnalytics.pbix)** in Power BI Desktop. The editable **[PBIP project](powerbi/CreditRiskAnalytics.pbip)** and its report/model definitions are also included.
+Open the **[PBIP project](powerbi/CreditRiskAnalytics.pbip)** in Power BI Desktop. Report and semantic-model definitions are included; the PBIX binary is excluded because it embeds data. Supply the analytical CSV locally and update its path before refreshing.
 
 | Page | Purpose | Visuals |
 |---|---|---|
@@ -128,9 +128,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Open `05_visualization.ipynb` in VS Code or Jupyter, select the environment, then **Restart → Run All**. The notebook reads the supplied CSV and regenerates the figures and six supporting CSV tables. It does not modify SQL Server.
+Open `05_visualization.ipynb` in VS Code or Jupyter, select the environment, then **Restart → Run All**. Place `credit_risk_raw.csv` in the repository root before execution. The notebook reads this local CSV and regenerates the figures and six supporting CSV tables. It does not modify SQL Server.
 
-The source Excel workbook and analytical CSV are included. The assignment brief, local Excel-to-CSV utility, personal notes and report-generation helpers are excluded from the public deliverables.
+Source Excel/CSV files and generated CSV evidence tables are excluded. Obtain the original dataset separately and prepare `credit_risk_raw.csv` locally using the documented schema. The assignment brief, local Excel-to-CSV utility, PDF edition, personal notes and report-generation helpers are also excluded.
 
 ### SQL Server
 
@@ -163,4 +163,4 @@ Before changing underwriting policy, verify the source and label definitions, va
 
 ## Version-control scope
 
-This repository contains analytical source code, data, evidence outputs, the written report and Power BI deliverables. Personal learning notes, document/dashboard construction helpers, local environments, development tools, credentials and Power BI caches are excluded through `.gitignore`.
+The current repository tree contains SQL scripts, the Python notebook, analysis figures, the Word report and editable Power BI source definitions. Raw data, generated CSV tables, PDF files and the data-bearing PBIX are excluded. Notebook outputs and the Word report retain aggregate analytical results. Previously committed files remain in Git history. Personal learning notes, document/dashboard construction helpers, local environments, development tools, credentials and Power BI caches are excluded through `.gitignore`.
